@@ -1,7 +1,7 @@
 # Lời chúc bản 2 (nguyên văn người dùng gửi 2026-11-25)
 
 Người nhận: anh áo caro trong ảnh p10 (tên hiển thị: chưa có, video dùng "Chúc mừng sinh nhật bạn!").
-Người gửi: vợ chồng Hằng Ngọc. Nhạc: Da LAB – "Đời Là Đi" (đoạn 2:27–3:34).
+Người gửi: vợ chồng Hằng Ngọc. Nhạc: Long Họ Huỳnh – "Cứ Đi Rồi Sẽ Đến" Version 2 (đoạn 2:36–3:37).
 
 Chúc mừng sinh nhật bạn!
 

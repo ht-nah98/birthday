@@ -10,7 +10,7 @@ const plates: Record<string, () => Promise<any>> = import.meta.glob('./scenes/v2
 const chapters: Record<string, () => Promise<any>> = import.meta.glob('./scenes/p2/c*.ts');
 
 export function makeTimeline(_: Lyrics, au: AudioData): TimelineEntry[] {
-  // Bản 2 (?film=3): chúc mừng sinh nhật bạn, nhạc "Đời Là Đi" (scenes/b2/). Mở màn chồng 0,5 s lên ảnh đầu để tàn ký tự bay qua.
+  // Bản 2 (?film=3): chúc mừng sinh nhật bạn, nhạc "Cứ Đi Rồi Sẽ Đến" (scenes/b2/). Mở màn chồng 0,5 s lên ảnh đầu để tàn ký tự bay qua.
   if (new URLSearchParams(location.search).get('film') === '3')
     return [
       { id: 'b00-open', load: () => import('./scenes/b2/b00-open'), start: 0, end: B2.K(16) + 0.5 },

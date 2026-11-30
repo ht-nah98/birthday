@@ -1,16 +1,16 @@
-// Bản 2: video chúc mừng sinh nhật bạn (anh áo caro, ảnh p10), từ vợ chồng Hằng Ngọc. Nhạc: Da LAB "Đời Là Đi",
-// đoạn M[147.202, 213.8) (tools/splice_b2.py → audio/ban2.wav, data/audio_b2.json). F = giây trong phim.
-// Lưới phách: phách k ở F = 1.0 + k·0.559 (107.3 BPM), ô nhịp = 4 phách. Ảnh: assets/ban2/web/ (không lên repo).
-export const P = 0.559;
+// Bản 2: video chúc mừng sinh nhật bạn (anh áo caro, ảnh p10), từ vợ chồng Hằng Ngọc. Nhạc: Long Họ Huỳnh "Cứ Đi Rồi Sẽ Đến" (Version 2),
+// đoạn M[24.819, 86.3) = 0:25–1:26: nhạc dạo → verse 1 → verse 2 → điệp khúc → "Cứ đi rồi sẽ đến" (lời: script/loi_bai_hat_cu_di.md) (tools/splice_b2.py → audio/ban2.wav, data/audio_b2.json). F = giây trong phim.
+// Lưới phách: phách k ở F = 1.0 + k·0.506 (118.6 BPM), ô nhịp = 4 phách. Ảnh: assets/ban2/web/ (không lên repo).
+export const P = 0.506;
 export const K = (k: number) => 1.0 + k * P;
-export const DURATION = 67.598;
+export const DURATION = 62.481;
 
-/** Ranh giới đoạn (theo phách). Mở màn pdoom 0–9.94 s trên đoạn nhạc cụ rút, chỉ còn giọng. */
+/** Ranh giới đoạn (theo phách). Mở màn pdoom 0–9.10 s trên nhạc dạo. Mỗi câu hát = 8 phách, vào ở ~k+1,5. */
 export const SEC = {
-  open: [0, K(16)],        // 0 → 9.944
-  build: [K(16), K(48)],   // nhạc cụ dày dần → 27.832
-  ch1: [K(48), K(80)],     // điệp khúc 1 → 45.72
-  ch2: [K(80), K(104)],    // điệp khúc 2 → 59.136
+  open: [0, K(16)],        // 0 → 9.096
+  build: [K(16), K(48)],   // verse 1 "Trên một chiếc xe máy…" → 25.288
+  ch1: [K(48), K(80)],     // verse 2 "Dừng chân ở bên đèo…", nhạc đệm dày lên → 41.48
+  ch2: [K(80), K(104)],    // điệp khúc "Em ơi ta giống như là đôi chim…" → 53.624
   outro: [K(104), DURATION],
 } as const;
 
@@ -98,24 +98,24 @@ export const SHOTS: Shot[] = [
 /** Chữ theo phách. style: slam (từ khoá to, đập), outline (chữ viền rỗng cực to sau ảnh), decode (ký tự chạy rồi khoá), wish (lời chúc trên card). */
 export type Txt = { k0: number; k1: number; s: string; style: 'slam' | 'outline' | 'decode' | 'wish' | 'tag'; x?: number; y?: number; size?: number; color?: string };
 export const TEXTS: Txt[] = [
-  // từ khoá của bài hát + lời chúc trong đoạn build
-  { k0: 16, k1: 20, s: 'ĐỜI LÀ ĐI', style: 'outline', y: 560 },
+  // từ khoá theo câu đang hát (verse 1, mỗi câu 8 phách từ k16)
+  { k0: 16, k1: 20, s: 'TRÊN CHIẾC XE MÁY', style: 'outline', y: 560 },
   { k0: 20, k1: 24, s: 'CÙNG NHAU', style: 'slam', y: 930 },
-  { k0: 24, k1: 28, s: 'NHỮNG CHUYẾN ĐI', style: 'outline', y: 560 },
-  { k0: 28, k1: 32, s: 'VÙNG ĐẤT MỚI', style: 'slam', y: 930 },
-  { k0: 32, k1: 36, s: 'TIẾNG CƯỜI', style: 'outline', y: 560 },
+  { k0: 24, k1: 28, s: 'NHỮNG CUNG ĐƯỜNG', style: 'outline', y: 560 },
+  { k0: 28, k1: 32, s: 'NÚI ĐỒI · NƯƠNG DÂU', style: 'slam', y: 930 },
+  { k0: 32, k1: 36, s: 'HÀNH TRANG', style: 'outline', y: 560 },
   { k0: 36, k1: 40, s: 'KỶ NIỆM ĐẸP', style: 'slam', y: 930 },
-  { k0: 40, k1: 44, s: 'HÀNH TRÌNH CHẲNG GIỐNG AI', style: 'decode', y: 540, size: 92 },
+  { k0: 40, k1: 44, s: 'MỘC MẠC NHƯ NGỌN CỎ LAU', style: 'decode', y: 540, size: 92 },
   { k0: 44, k1: 48, s: 'ĐI · ĐI · ĐI', style: 'slam', y: 560 },
-  // điệp khúc 1
+  // verse 2 ("Dừng chân ở bên đèo…"): lời chúc
   { k0: 48, k1: 52, s: 'CHÚC MỪNG SINH NHẬT', style: 'slam', y: 960, size: 120 },
   { k0: 52, k1: 56, s: 'TUỔI MỚI', style: 'outline', y: 560 },
   { k0: 56, k1: 64, s: WISH.w1, style: 'wish' },
   { k0: 60, k1: 64, s: WISH.w1b, style: 'tag' },
   { k0: 64, k1: 72, s: WISH.w2, style: 'wish' },
   { k0: 72, k1: 80, s: WISH.w3, style: 'wish' },
-  // điệp khúc 2
-  { k0: 80, k1: 84, s: 'CON ĐƯỜNG DÀI', style: 'slam', y: 960, size: 130 },
+  // điệp khúc ("Em ơi ta giống như là đôi chim, tìm tổ ấm thật bình yên…"); w6 "chặng đường phía trước" trùng câu "Phía trước hành trình"
+  { k0: 80, k1: 84, s: 'TỔ ẤM BÌNH YÊN', style: 'slam', y: 960, size: 130 },
   { k0: 84, k1: 92, s: WISH.w4, style: 'decode', y: 540, size: 64 },
   { k0: 92, k1: 100, s: WISH.w5, style: 'wish' },
   { k0: 100, k1: 104, s: WISH.w6, style: 'wish' },

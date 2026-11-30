@@ -168,6 +168,8 @@ export default class Main extends Scene {
       slam(c, WISH.hb, lh, 99, { y: 470, size: 190, color: GOLD });
       wish(c, WISH.hello, lh - 0.5, 99, { x: W / 2, y: 650, maxW: 1400, size: 80, align: 'center', wps: 8 });
       decode(c, `— ${WISH.from} —`, lh - 1.1, 99, { y: 780, size: 46, per: 0.03, color: 'rgba(255,244,226,0.85)' });
+      // câu cuối của điệp khúc, đúng lúc được hát (~K(114))
+      decode(c, 'CỨ ĐI RỒI SẼ ĐẾN', t - K(113.8), 99, { y: 980, size: 56, face: 'sans', per: 0.04, color: GOLD });
       c.restore();
     }
   }

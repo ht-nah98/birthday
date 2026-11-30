@@ -1,8 +1,8 @@
-// Mở màn 0–9.94 s, chủ đề "CHUYẾN ĐI LÚC HOÀNG HÔN" (riêng cho bản 2, khác hẳn trailer đen–cam):
+// Mở màn 0–9.10 s, chủ đề "CHUYẾN ĐI LÚC HOÀNG HÔN" (riêng cho bản 2, khác hẳn trailer đen–cam):
 //   bầu trời chàm → hồng → cam mơ, mặt trời lặn trên đường chân trời, con đường chạy về phía mặt trời (vạch đường trôi theo phách);
 //   0.2–1.0  ghim bản đồ rơi xuống mặt trời, đường đi chấm chấm vẽ từ trái sang
 //   1.0      chân dung hai vợ chồng (p10) tụ từ ghim, ghép bằng ký tự của lời chúc, MỖI KÝ TỰ MANG MÀU THẬT CỦA ẢNH
-//   K(4)     "ĐỜI LÀ ĐI";  K(8) "CHÚC MỪNG / SINH NHẬT";  K(12) "— vợ chồng hằng ngọc —";  nhãn kiểu vé máy bay ở góc
+//   K(4)     "CỨ ĐI / RỒI SẼ ĐẾN";  K(8) "CHÚC MỪNG / SINH NHẬT";  K(12) "— vợ chồng hằng ngọc —";  nhãn kiểu vé máy bay ở góc
 //   K(14–16) hít vào, ký tự rung;  K(16) nổ thành tàn vàng → loé → ảnh đầu tiên (b01-main)
 import type * as THREE from 'three';
 import { Scene, type Frame, type PostOverrides } from '../../engine/scene';
@@ -145,7 +145,8 @@ export default class Open extends Scene {
 
   private words(c: CanvasRenderingContext2D, t: number) {
     const L = 470;
-    decode(c, 'ĐỜI LÀ ĐI', t - K(4), K(8) - K(4) - 0.5, { x: L, y: 520, size: 150, face: 'sans', per: 0.06, color: NAVY, glow: true });
+    decode(c, 'CỨ ĐI', t - K(4), K(8) - K(4) - 0.5, { x: L, y: 450, size: 130, face: 'sans', per: 0.06, color: NAVY, glow: true });
+    decode(c, 'RỒI SẼ ĐẾN', t - K(4) - 0.25, K(8) - K(4) - 0.75, { x: L, y: 590, size: 110, face: 'sans', per: 0.05, color: CORAL, glow: true });
     decode(c, 'CHÚC MỪNG', t - K(8), K(16) - K(8) - 0.2, { x: L, y: 450, size: 120, face: 'sans', per: 0.05, color: NAVY, glow: true });
     decode(c, 'SINH NHẬT', t - K(8) - 0.25, K(16) - K(8) - 0.45, { x: L, y: 590, size: 120, face: 'sans', per: 0.05, color: CORAL, glow: true });
     decode(c, '— vợ chồng hằng ngọc —', t - K(12), K(16) - K(12) - 0.2, { x: L, y: 705, size: 36, per: 0.025, color: NAVY, glow: true });

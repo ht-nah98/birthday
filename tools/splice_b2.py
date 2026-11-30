@@ -1,21 +1,28 @@
 #!/usr/bin/env python3
-"""Âm thanh bản 2 (Da LAB - "Đời Là Đi"): 1 s im lặng + M[147.202, 213.8) của bài gốc, −14 LUFS.
+"""Âm thanh bản 2 (Long Họ Huỳnh - "Cứ Đi Rồi Sẽ Đến" Version 2): 1 s im lặng + M[24.819, 86.3) của bài gốc, −14 LUFS.
 
-Lưới phách đo bằng librosa trên đoạn 140–210 s: chu kỳ 0.559 s (107.3 BPM), ô nhịp bắt đầu ở 147.202
-(chỗ nhạc cụ rút xuống, chỉ còn giọng: hợp cho 9 s mở màn pdoom). Câu 8 ô nhịp: 147.202 / 165.090 /
-182.978 / 200.866. Nhạc cụ dày lên ở 156.146; điệp khúc "Ta đi vì ta là đi…" vào 174.034 và 191.922
-(giọng hát từ phách thứ 2). Bài tự lắng ở 205–212.
-M = giây trong bài gốc, F = giây trong phim: F = M − 146.202.
+Lưới phách khớp theo onset phần nhạc đệm (demucs no_vocals) trên 20–230 s: chu kỳ 0.506 s (118.6 BPM),
+phách n ở 0.025 + n·0.506, ô nhịp j ở 0.531 + j·2.024. Cấu trúc (so giai điệu giọng theo ô nhịp + mật độ
+âm tiết): verse 1 ô 16–31, điệp khúc ô 32–39, ngân nga 40–55; verse 2 ô 56–63, điệp khúc 64–71, đoạn chuyển
+có lời 72–81, điệp khúc hát mộc 82–89 (nhạc đệm gần như tắt ở 83–88); từ ô 90 (3:02) chỉ còn ngân nga: TRÁNH.
+Lời (script/loi_bai_hat_cu_di.md) khớp bằng MMS_FA trên giọng demucs, mỗi câu 2 ô nhịp, vào sau đầu ô ~1,5 phách:
+verse 1 "Trên một chiếc xe máy…" 33.64 / 37.77 / 41.63 / 45.74; verse 2 "Dừng chân ở bên đèo…" 49.96 / 54.03 /
+57.89 / 61.94; điệp khúc "Em ơi ta giống như là đôi chim…" 66.06 / 70.55 / 74.61 / 78.59, "Cứ đi rồi sẽ đến"
+82.48–85.02. Sau đó ngân nga 85–113; ô 72–81 (146–166) không khớp lời nào.
+Đoạn dùng: ô 12 → 86.3 s. Mở màn = nhạc dạo (ô 12–15), build = verse 1 (ô 16–23), lật phong cách = verse 2
+(ô 24, nhạc đệm dày lên), tường ảnh = điệp khúc (ô 32), kết: HAPPY BIRTHDAY trên "nhiều niềm tin nhân lên",
+chân dung ký tự trên "Cứ đi rồi sẽ đến".
+M = giây trong bài gốc, F = giây trong phim: F = M − 23.819.
 Đầu ra: audio/ban2.wav, audio/ban2.mp3, data/audio_b2.json.
 """
 import json, os, subprocess
 import librosa, numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SONG = os.path.join(ROOT, 'assets/ban2/music/doi_la_di.mp3')
-VOC = os.path.join(ROOT, 'assets/ban2/music/sep/htdemucs/doi_la_di/vocals.wav')
-M0, M1, LEAD, FADE = 147.202, 213.8, 1.0, 1.6
-P = 0.559
+SONG = os.path.join(ROOT, 'assets/ban2/music/cu_di_roi_se_den.mp3')
+VOC = os.path.join(ROOT, 'assets/ban2/music/sep/htdemucs/cu_di_roi_se_den/vocals.wav')
+M0, M1, LEAD, FADE = 24.819, 86.3, 1.0, 1.2
+P = 0.506
 OFF = LEAD - M0
 
 
@@ -55,13 +62,13 @@ def main():
     vocal = [[round(float(vt[p]), 3), 1.0] for p in vpk if vt[p] >= LEAD]
     F = lambda m: round(m + OFF, 4)
     out = dict(duration=round(D, 4), bpm=round(60 / P, 3), fps=100, beats=beats, downbeats=beats[::4],
-               sections=[dict(name='open', start=0, end=F(156.146)), dict(name='build', start=F(156.146), end=F(174.034)),
-                         dict(name='chorus1', start=F(174.034), end=F(191.922)), dict(name='chorus2', start=F(191.922), end=F(205.338)),
-                         dict(name='outro', start=F(205.338), end=round(D, 4))],
+               sections=[dict(name='open', start=0, end=F(32.915)), dict(name='build', start=F(32.915), end=F(49.107)),
+                         dict(name='chorus1', start=F(49.107), end=F(65.299)), dict(name='chorus2', start=F(65.299), end=F(77.443)),
+                         dict(name='outro', start=F(77.443), end=round(D, 4))],
                onsets=dict(kick=kick, snare=[], hat=[], vocal=vocal),
                source='splice_b2.py', **{k: x.round(4).tolist() for k, x in feat.items()})
     json.dump(out, open(os.path.join(ROOT, 'data/audio_b2.json'), 'w'))
-    print(f'xong: {wav} ({D:.3f} s), {len(beats)} phách, {len(kick)} kick; điệp khúc F={F(174.034)} / {F(191.922)}')
+    print(f'xong: {wav} ({D:.3f} s), {len(beats)} phách, {len(kick)} kick; điệp khúc F={F(49.107)} / {F(65.299)}')
 
 
 if __name__ == '__main__':
